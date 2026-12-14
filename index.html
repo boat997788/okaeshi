@@ -114,6 +114,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <div class="card"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b data-t="w3">แยกหมวด คำนวณเงินคืน</b><span class="mute" data-t="w3p">ใบเสร็จทุกใบแยกตามหมวดสินค้า พร้อมยอดเงินคืนโดยประมาณ</span></div>
 <div class="card"><svg viewBox="0 0 24 24"><path d="M2 16l20-6-3-2-6 2-5-6-2 1 3 6-5 2-2-2-1 1z"/></svg><b data-t="w4">เตือนก่อนบินกลับ</b><span class="mute" data-t="w4p">นับวันถอยหลัง 90 วัน และมีเช็กลิสต์ที่สนามบิน</span></div>
 </div>
+<a class="band" href="#split" style="margin-top:14px;text-decoration:none;color:var(--ink)"><div><h3 data-t="sph2">ไปกับเพื่อน? หารบิลร้านอาหารได้ในเว็บเดียว</h3><p data-t="spp2">ถ่ายใบเสร็จ เลือกว่าใครกินจานไหน รวม VAT และ service charge แล้วสรุปว่าใครต้องโอนให้ใครเท่าไหร่</p></div><span class="btn p" data-t="spb2">หารบิล</span></a>
 <div class="not" data-t="not">Okaeshi ไม่ได้คืนภาษีแทนคุณ และไม่เก็บข้อมูลพาสปอร์ต เงินคืนมาจากบริษัทคืนภาษีโดยตรง</div>
 
 <h2 style="margin-top:44px" data-t="opsh">เว็บคืนภาษีทั้งหมด</h2>
@@ -361,6 +362,46 @@ textarea{resize:vertical}
 <div class="chips" style="margin-bottom:10px"><button id="c-10" aria-pressed="true">10%</button><button id="c-8" aria-pressed="false">8% 🍙</button><button id="c-sw">¥ ⇄ ฿</button></div>
 <div class="kp" id="kp"></div>
 </div></div>
+<style>
+.pp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pc{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 6px 0 12px;border-radius:99px;color:#fff;font-weight:600}
+.pc button{width:30px;height:30px;border-radius:50%;border:0;background:rgb(255 255 255/.25);color:#fff;cursor:pointer}
+.bl{display:grid;gap:12px;margin-top:12px}
+.bc{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.bc .th{width:72px;height:90px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);cursor:zoom-in}.bc .th img{width:100%;height:100%;object-fit:cover}
+.bc .noimg{width:72px;height:90px;border-radius:10px;background:var(--acc2);display:grid;place-items:center;font-size:30px}
+.shares{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.shares span{padding:4px 10px;border-radius:99px;background:var(--acc2);font-size:14px}
+.settle{display:grid;gap:8px}.settle div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--gold);font-size:16px}
+.settle b{font-size:18px}
+.it{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.it .r1{display:grid;grid-template-columns:minmax(0,1fr) 92px 58px 40px;gap:6px}
+.it .x{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--mute);cursor:pointer}
+.who{display:flex;flex-wrap:wrap;gap:6px}.who button{min-height:34px;padding:0 10px;border-radius:99px;border:1.5px solid var(--line);background:none;color:var(--mute);cursor:pointer;font-size:14px}
+.who button[aria-pressed=true]{color:#fff;border-color:transparent}
+.sumx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px;border-radius:12px;background:var(--acc2);font-size:15px}.sumx b{font-size:18px}
+</style>
+<section class="view" id="v-split"><div class="wrap">
+<div class="row" style="justify-content:space-between"><h2 style="margin:0" id="sp-h"></h2><button class="btn p" id="sp-new"></button></div>
+<p class="mute" id="sp-n"></p>
+<div class="card"><h3 id="sp-ph"></h3><div class="pp" id="sp-pp"></div>
+<div class="add3" style="margin-top:10px;grid-template-columns:minmax(0,1fr) auto"><input id="sp-pn" maxlength="20"><button class="btn" id="sp-padd"></button></div></div>
+<h3 style="margin-top:22px" id="sp-sh"></h3><div class="settle" id="sp-st"></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="sp-copy"></button><span class="mute" id="sp-cm"></span></div>
+<h3 style="margin-top:22px" id="sp-bh"></h3><div class="bl" id="sp-bl"></div>
+<div class="row" style="margin-top:16px"><button class="btn d" id="sp-reset"></button></div>
+</div></section>
+<div class="ov" id="bov" role="dialog" aria-modal="true"><form class="sheet" id="bed">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0" id="b-t"></h3><button type="button" class="btn" id="b-x" aria-label="close">✕</button></div>
+<div class="row2"><div><label for="b-n" id="b-nl"></label><input id="b-n" required maxlength="60"></div><div><label for="b-d" id="b-dl"></label><input id="b-d" type="date"></div></div>
+<label for="b-pay" id="b-payl"></label><select id="b-pay"></select>
+<div class="row" style="margin-top:12px"><label class="btn" style="margin:0;color:var(--ink)"><input id="b-cam" type="file" accept="image/*" capture="environment" hidden><span id="b-caml"></span></label><label class="btn" style="margin:0;color:var(--ink)"><input id="b-pick" type="file" accept="image/*" hidden><span id="b-pickl"></span></label><button type="button" class="th" id="b-th" style="width:54px;height:54px;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)" hidden><img id="b-img" alt="" style="width:100%;height:100%;object-fit:cover"></button></div>
+<p class="mute" id="b-st" aria-live="polite"></p>
+<label id="b-il"></label><div style="display:grid;gap:8px" id="b-items"></div>
+<button type="button" class="btn" id="b-add" style="margin-top:8px"></button>
+<div class="row2" style="margin-top:6px"><div><label for="b-tax" id="b-taxl"></label><select id="b-tax"></select></div><div><label for="b-svc" id="b-svcl"></label><input id="b-svc" type="number" inputmode="decimal" min="0" max="50" value="0"></div></div>
+<div class="sumx" id="b-sum" style="margin-top:12px"></div>
+<div class="row" style="margin-top:16px"><button class="btn p" type="submit" id="b-save"></button><button class="btn d" type="button" id="b-del"></button></div>
+</form></div>
 </main>
 
 <style>
@@ -522,7 +563,7 @@ const CH=[
 ['kakuyasu','カクヤス','Kakuyasu','คาคุยาสุ','alcohol',[]],
 ['kaldi','カルディ','KALDI','คาลดี้','food',['kaldi']],
 ['seijo','成城石井','Seijo Ishii','เซโจ อิชิอิ','food',[]]];
-const T={th:{},en:{tag:'Japan tax refund',supb:'Support',h1:'Every Japan tax refund site, in one place',lead:'Since 1 Nov 2026, tax-free shopping in Japan means paying full price, then claiming the tax back yourself through a refund company’s website — and each store uses a different one. Okaeshi tells you which site each receipt goes to and keeps them all until the money lands.',snap:'Snap a receipt',pickimg:'Choose a photo',first:'First time? Read the guide',whath:'What Okaeshi does for you',w1:'Tells you which site',w1p:'Snap a receipt; we read the QR and store name and take you to the right sign-up page',w2:'Every refund site together',w2p:'Links and rules for every operator on one page',w3:'Sorted by category',w3p:'Receipts grouped by product type with an estimated refund',w4:'Reminds you before you fly',w4p:'90-day countdown and an airport checklist',not:'Okaeshi does not refund tax for you and never stores passport data. Refunds come straight from the refund company.',opsh:'All refund sites',opsn:'The store picks the operator, not you. Sign up once per operator — stores using the same one need no new sign-up.',bandh:'Made by one Thai traveler. Free, no ads.',bandp:'If it made your refund easier, any support keeps it going.',bandb:'Support the maker',myh:'My receipts',addr:'+ Add receipt',myn:'Kept on this device only. Nothing is uploaded and no passport data is stored.',nudge:'Saved. If this helped, please consider supporting the maker.',k1:'receipts',k2:'not registered',k3:'est. refund',byr:'By receipt',byc:'By category',rateh:'Is every category refunded the same?',ratep:'No. You get back the consumption tax inside the price: food and non-alcoholic drinks are taxed at 8%, everything else at 10%. Each company then takes its fee.',r1:'Spend ¥5,000 or more (before tax) per store, per day',r2:'Food, drinks and cosmetics opened or used in Japan get no refund',r3:'Gold and platinum bullion and tax-exempt goods are not eligible',dh:'Departure-day checklist',dw:'Always do the customs step before checking in bags. Once a bag is checked it can’t be pulled back, and you lose the refund.',sh:'Which operator does this store use?',sn:'Added by fellow travelers. Can’t find a store? Add it for the next person.',search:'Search store, branch or city',addst:'Add a store',nsh:'Add a store',store:'Store name',branch:'Branch',city:'City',op:'Refund operator this store uses',map:'Google Maps link to the store',sph:'Storefront photos (up to 2)',snap2:'Choose storefront photos',save2:'Save store',cancel:'Cancel',gh:'How to use Okaeshi',gn:'No sign-up, no app to install. Works on iPhone and Android.',g1:'Step by step, from shopping to refund',g2:'FAQ',sgh:'Want something added? Tell us',sgn:'The site owner reads every message. Nobody else can see them.',sgt:'Topic',sgm:'Your suggestion',sgc:'How to reach you, e.g. Facebook name (optional)',sgs:'Send suggestion',sgcp:'Copy message',sga:'Suggestions from users (owner only)',mean:'Japanese for “something given back” — the return gift people in Japan give to thank someone. The tax you paid while shopping should come back to you, without the hassle.',doh:'Support Okaeshi',dop:'Free, no ads, no data sold. Every baht goes to keeping the site running and its store data and rules up to date.',pp:'PromptPay (Thailand)',ppn:'Scan with any Thai banking app and enter any amount',intl:'Card / international',intlp:'Buy Me a Coffee for friends abroad',bmc:'Buy Me a Coffee ↗',bmcn:'Pay by card, from anywhere',whoh:'Who made this',whop:'Hi, I’m SABOAT from Chiang Rai. I work as a bellman and help travelers every day. When Japan switched to its new refund system, it got confusing — each store uses a different refund company and website — so I built Okaeshi to put it all in one place.',forh:'Who it’s for',forp:'Thai travelers shopping in Japan who don’t want to juggle several sites and rules, and want to know how much they’ll get back — first-timers and regulars alike.',howh:'How it works',howp:'Snap a receipt. We read its QR and header, name the store and refund company, and link you to that company’s sign-up page. Receipts stay on your phone, never uploaded.',promh:'Our promise',promp:'Free forever, no ads, no passport data. Not an official site of the Japanese government or any refund company. Spot an error? Tell us on the Guide page.',rep:'Change photo',date:'Purchase date',itl:'Items by category (yen, tax included)',addline:'+ Add category',save:'Save',del:'Delete this receipt',disc:'Okaeshi is independent — not an official site of the Japanese government or any refund company. Rules may change; always check official sources before you travel.',jta:'Japan Tourism Agency',cus:'Japan Customs'}};
+const T={th:{},en:{tag:'Japan tax refund',supb:'Support',h1:'Every Japan tax refund site, in one place',lead:'Since 1 Nov 2026, tax-free shopping in Japan means paying full price, then claiming the tax back yourself through a refund company’s website — and each store uses a different one. Okaeshi tells you which site each receipt goes to and keeps them all until the money lands.',snap:'Snap a receipt',pickimg:'Choose a photo',first:'First time? Read the guide',whath:'What Okaeshi does for you',w1:'Tells you which site',w1p:'Snap a receipt; we read the QR and store name and take you to the right sign-up page',w2:'Every refund site together',w2p:'Links and rules for every operator on one page',w3:'Sorted by category',w3p:'Receipts grouped by product type with an estimated refund',w4:'Reminds you before you fly',w4p:'90-day countdown and an airport checklist',not:'Okaeshi does not refund tax for you and never stores passport data. Refunds come straight from the refund company.',opsh:'All refund sites',opsn:'The store picks the operator, not you. Sign up once per operator — stores using the same one need no new sign-up.',bandh:'Made by one Thai traveler. Free, no ads.',bandp:'If it made your refund easier, any support keeps it going.',bandb:'Support the maker',sph2:'With friends? Split restaurant bills here too',spp2:'Snap the receipt, pick who ate what, add VAT and service charge, and see who owes whom.',spb2:'Split bills',myh:'My receipts',addr:'+ Add receipt',myn:'Kept on this device only. Nothing is uploaded and no passport data is stored.',nudge:'Saved. If this helped, please consider supporting the maker.',k1:'receipts',k2:'not registered',k3:'est. refund',byr:'By receipt',byc:'By category',rateh:'Is every category refunded the same?',ratep:'No. You get back the consumption tax inside the price: food and non-alcoholic drinks are taxed at 8%, everything else at 10%. Each company then takes its fee.',r1:'Spend ¥5,000 or more (before tax) per store, per day',r2:'Food, drinks and cosmetics opened or used in Japan get no refund',r3:'Gold and platinum bullion and tax-exempt goods are not eligible',dh:'Departure-day checklist',dw:'Always do the customs step before checking in bags. Once a bag is checked it can’t be pulled back, and you lose the refund.',sh:'Which operator does this store use?',sn:'Added by fellow travelers. Can’t find a store? Add it for the next person.',search:'Search store, branch or city',addst:'Add a store',nsh:'Add a store',store:'Store name',branch:'Branch',city:'City',op:'Refund operator this store uses',map:'Google Maps link to the store',sph:'Storefront photos (up to 2)',snap2:'Choose storefront photos',save2:'Save store',cancel:'Cancel',gh:'How to use Okaeshi',gn:'No sign-up, no app to install. Works on iPhone and Android.',g1:'Step by step, from shopping to refund',g2:'FAQ',sgh:'Want something added? Tell us',sgn:'The site owner reads every message. Nobody else can see them.',sgt:'Topic',sgm:'Your suggestion',sgc:'How to reach you, e.g. Facebook name (optional)',sgs:'Send suggestion',sgcp:'Copy message',sga:'Suggestions from users (owner only)',mean:'Japanese for “something given back” — the return gift people in Japan give to thank someone. The tax you paid while shopping should come back to you, without the hassle.',doh:'Support Okaeshi',dop:'Free, no ads, no data sold. Every baht goes to keeping the site running and its store data and rules up to date.',pp:'PromptPay (Thailand)',ppn:'Scan with any Thai banking app and enter any amount',intl:'Card / international',intlp:'Buy Me a Coffee for friends abroad',bmc:'Buy Me a Coffee ↗',bmcn:'Pay by card, from anywhere',whoh:'Who made this',whop:'Hi, I’m SABOAT from Chiang Rai. I work as a bellman and help travelers every day. When Japan switched to its new refund system, it got confusing — each store uses a different refund company and website — so I built Okaeshi to put it all in one place.',forh:'Who it’s for',forp:'Thai travelers shopping in Japan who don’t want to juggle several sites and rules, and want to know how much they’ll get back — first-timers and regulars alike.',howh:'How it works',howp:'Snap a receipt. We read its QR and header, name the store and refund company, and link you to that company’s sign-up page. Receipts stay on your phone, never uploaded.',promh:'Our promise',promp:'Free forever, no ads, no passport data. Not an official site of the Japanese government or any refund company. Spot an error? Tell us on the Guide page.',rep:'Change photo',date:'Purchase date',itl:'Items by category (yen, tax included)',addline:'+ Add category',save:'Save',del:'Delete this receipt',disc:'Okaeshi is independent — not an official site of the Japanese government or any refund company. Rules may change; always check official sources before you travel.',jta:'Japan Tourism Agency',cus:'Japan Customs'}};
 const D={th:{t_home:'หน้าแรก',t_rc:'ใบเสร็จ',t_dp:'วันบิน',t_st:'ร้าน',t_hp:'วิธีใช้',t_tl:'เครื่องมือ',t_ab:'สนับสนุน',newr:'เพิ่มใบเสร็จ',editr:'แก้ไขใบเสร็จ',found:'เจอ QR แล้ว ร้านนี้ใช้ ',foundx:'เจอ QR แต่ยังไม่รู้จักลิงก์นี้ เลือกบริษัทเองด้านล่างได้',noqr:'ไม่เจอ QR ในรูป เลือกบริษัทเองด้านล่างได้',reading:'กำลังอ่าน QR…',ocr:'กำลังอ่านชื่อร้านจากหัวใบเสร็จ…',ocrok:'ใช่ร้านนี้ไหม? แตะเพื่อเลือก',ocrno:'อ่านชื่อร้านไม่ออก พิมพ์ค้นหาเป็นภาษาไทยหรืออังกฤษได้เลย',typ:'พิมพ์ชื่อร้าน เช่น ดองกิ ยูนิโคล่ มัตสึ',fromdir:'จากข้อมูลร้าน ใช้ ',reg:'ลงทะเบียนแล้ว',cust:'ผ่านศุลกากร',paid:'เงินเข้าแล้ว',open:'ไปลงทะเบียน',edit:'แก้ไข',left:'เหลือ {n} วันก่อนครบ 90 วัน',over:'เกิน 90 วันแล้ว',none:'ยังไม่มีใบเสร็จ',nonep:'กด "+ เพิ่มใบเสร็จ" แล้วถ่ายรูปใบเสร็จใบแรก',noweb:'ใช้ลิงก์จาก QR บนใบเสร็จ',site:'เปิดเว็บ',maps:'แผนที่',nost:'ยังไม่มีร้านที่ตรงกับคำค้น',dbon:'ข้อมูลร้านแชร์ร่วมกันกับทุกคน',dboff:'ตอนนี้ร้านที่เพิ่มจะบันทึกไว้ในเครื่องนี้เท่านั้น',saved:'บันทึกแล้ว ขอบคุณที่ช่วยเพิ่ม',upl:'กำลังอัปโหลดรูป…',sure:'กดอีกครั้งเพื่อยืนยันการลบ',low:'ยอดต่ำกว่า ¥5,000 อาจไม่เข้าเงื่อนไข',cat:'หมวด',rt:'อัตราภาษี',ex:'ซื้อ ¥10,000 ได้คืนประมาณ',items:'รายการ',ocat:'ใบเสร็จ',
 gs:[['ก่อนเดินทาง: เพิ่มเว็บไว้ที่หน้าจอ','iPhone: เปิดใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม" · Android: เปิดใน Chrome กดเมนู ⋮ แล้วเลือก "เพิ่มลงในหน้าจอหลัก"'],['ตอนจ่ายเงิน: ยื่นพาสปอร์ต แล้วขอใบเสร็จที่มี QR','ถ้าร้านให้สแกนจากหน้าจอ ให้ถ่ายรูปหน้าจอนั้นเก็บไว้แทน'],['ถ่ายรูปใบเสร็จ','เว็บอ่าน QR บอกบริษัทคืนภาษี และอ่านหัวใบเสร็จเพื่อเดาชื่อร้าน ถ้าไม่ใช่ แตะเลือกร้านอื่น หรือพิมพ์ชื่อเป็นภาษาไทยได้'],['ใส่ยอดเงินแยกตามหมวดสินค้า แล้วกดบันทึก','อาหารได้คืนน้อยกว่าของอื่น เว็บคำนวณให้ แก้ไขหรือลบใบเสร็จทีหลังได้เสมอ'],['กด "ไปลงทะเบียน" แล้วทำในเว็บของเจ้านั้น','สมัครด้วยอีเมล ยืนยันพาสปอร์ต เลือกวิธีรับเงิน เสร็จแล้วกลับมาติ๊ก "ลงทะเบียนแล้ว" ถ้าเป็น PIE VAT ต้องทำให้เสร็จในร้านวันนั้นเลย'],['วันบินกลับ: เปิดหน้า "วันบิน"','ทำตามเช็กลิสต์ สแกนพาสปอร์ตที่ตู้ Tax-Free ก่อนโหลดกระเป๋า แล้วติ๊ก "ผ่านศุลกากร"'],['เงินเข้าแล้ว ติ๊ก "เงินเข้าแล้ว"','ถ้ายังไม่เข้า ดูระยะเวลาของแต่ละเจ้าได้ที่หน้าแรก'],['ช่วยเพิ่มร้านให้คนถัดไป','หน้า "ร้าน" กด "เพิ่มร้านใหม่" ใส่ชื่อร้าน สาขา เจ้าที่ใช้ และรูปหน้าร้าน']],
 faq:[['เว็บนี้คืนภาษีให้เราเลยไหม','ไม่ใช่ เว็บนี้รวมใบเสร็จและพาไปเว็บของบริษัทคืนภาษี เงินคืนมาจากบริษัทนั้นโดยตรง'],['ต้องใส่ข้อมูลพาสปอร์ตในเว็บนี้ไหม','ไม่ต้อง และไม่ควรใส่ ข้อมูลพาสปอร์ตกรอกเฉพาะในเว็บของบริษัทคืนภาษีเท่านั้น'],['ใบเสร็จที่บันทึกไว้เก็บที่ไหน','เก็บในเบราว์เซอร์ของมือถือเครื่องนี้เท่านั้น ถ้าล้างข้อมูลเบราว์เซอร์ เปลี่ยนเครื่อง หรือใช้โหมดส่วนตัว ข้อมูลจะหาย จึงควรเก็บใบเสร็จตัวจริงไว้ด้วยเสมอ'],['ชื่อร้านเป็นภาษาญี่ปุ่น พิมพ์ไม่ได้','พิมพ์ชื่อร้านเป็นภาษาไทยหรืออังกฤษได้เลย เช่น "ดองกิ" "บิ๊กคาเมร่า" เว็บมีรายชื่อร้านดังในญี่ปุ่นให้เลือก'],['อ่านชื่อร้านผิด หรือไม่เจอ QR','แตะเลือกร้านอื่นจากรายการ หรือพิมพ์ค้นหาเอง ถ้า QR อ่านไม่ได้ ให้ถ่ายใหม่ให้ใบเสร็จแบนราบ แสงพอ'],['ซื้อหลายร้าน ต้องสมัครหลายเว็บไหม','สมัครครั้งเดียวต่อหนึ่งบริษัท ร้านที่ใช้บริษัทเดียวกันไม่ต้องสมัครใหม่'],['ยอดเงินคืนที่เว็บแสดงแม่นไหม','เป็นตัวเลขประมาณจากภาษี 8% และ 10% ยอดจริงขึ้นกับค่าธรรมเนียมของแต่ละบริษัท']],
@@ -566,10 +607,10 @@ function lang(){
  $('#ratet').innerHTML=`<tr><th>${d('cat')}</th><th>${d('rt')}</th><th>${d('ex')}</th></tr>`+CATS.map(c=>`<tr><td>${esc(cn(c))}</td><td>${c[1]}%</td><td>¥${back(10000,c[0]).toLocaleString()}</td></tr>`).join('');
  $('#chainlist').innerHTML=CH.map(c=>`<option value="${esc(chName(c))}">${esc(c[1])}</option>`).join('');
  $('#f-store').placeholder=d('typ');
- route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();
+ route();renderR();renderS();dbNote();renderSG();if(typeof renderTools=='function')renderTools();if(typeof renderSplit=='function')renderSplit();
 }
-function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v!='help'&&!TABS.some(t=>t[0]==v))v='home';
- $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='tools'&&typeof renderCus=='function')renderCus();$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));window.scrollTo(0,0)}
+function route(){let v=(location.hash||'#home').slice(1);if(v=='add'||v=='donate')v=v=='add'?'home':'about';if(v!='help'&&v!='split'&&!TABS.some(t=>t[0]==v))v='home';
+ $$('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));if(v=='split'&&typeof renderSplit=='function')renderSplit();if(v=='tools'&&typeof renderCus=='function')renderCus();$$('#tab a').forEach(a=>a.classList.toggle('on',a.dataset.v==v||(v=='split'&&a.dataset.v=='tools')));window.scrollTo(0,0)}
 
 /* images */
 function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=typeof src=='string'?src:URL.createObjectURL(src)})}
@@ -713,7 +754,7 @@ en:[['Before flying out',['Passport','Flight ticket / boarding pass','Hotel book
 function card(id,ic,col,h,body,wide){return `<div class="card tc${wide?' wide':''}" id="${id}"><h3><i style="background:${col}">${ic}</i>${esc(h)}</h3>${body}</div>`}
 function renderTools(){
  $('#tl-h').textContent=tt('เครื่องมือช่วยเที่ยวญี่ปุ่น','Japan trip tools');
- $('#tg').innerHTML=[
+ $('#tg').innerHTML=[`<a class="card wide" href="#split" style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--gold)"><span style="font-size:38px">🍜</span><span><b style="font-size:20px;display:block">${tt('หารบิลกับเพื่อน','Split bills with friends')}</b><span class="mute">${tt('ถ่ายใบเสร็จร้านอาหาร แยกว่าใครกินอะไร แล้วสรุปว่าใครต้องโอนให้ใคร','Snap a restaurant receipt, split dishes, see who owes whom')}</span></span><span class="btn p">${tt('เปิด','Open')}</span></a>`,
  card('t-rate','¥','#d7263d',tt('แปลงค่าเงิน เยน ⇄ บาท','Yen ⇄ Baht'),`<div class="big" id="r-v"></div><span class="mute" id="r-d"></span>
   <div class="cv"><input id="r-y" type="number" inputmode="decimal" placeholder="¥" aria-label="yen"><span>⇄</span><input id="r-b" type="number" inputmode="decimal" placeholder="฿" aria-label="baht"></div>
   <div class="chips" id="r-q">${[1000,3000,5000,10000,30000].map(v=>`<button data-v="${v}">¥${v.toLocaleString()}</button>`).join('')}</div>
@@ -809,9 +850,101 @@ $('#c-10').onclick=()=>{calcRate=10;cRender()};$('#c-8').onclick=()=>{calcRate=8
 addEventListener('keydown',e=>{if(!$('#cov').classList.contains('on'))return;const m={'*':'×','/':'÷','-':'−','Enter':'=','Backspace':'⌫','Escape':'C'};const k=m[e.key]||e.key;const b=[...$$('#kp button')].find(x=>x.dataset.k==k);if(b){e.preventDefault();b.click()}});
 loadRate();
 
+/*SPLIT*/
+/* ===== split bills ===== */
+let SP=ls.get('tr_split',{people:[],bills:[]}),bed=null,bDel=false,spReset=false;
+const PCOL=['#d7263d','#1f3a8a','#2f6f4f','#7a3fa0','#c4561f','#00808a','#8a6d3b','#b3261e','#1d4f91','#5d6680'];
+const pOf=id=>SP.people.find(p=>p.id==id),pCol=id=>PCOL[Math.max(0,SP.people.findIndex(p=>p.id==id))%PCOL.length];
+const saveSP=()=>ls.set('tr_split',SP);
+const TAXM=[['inc',0,'ราคารวมภาษีแล้ว (税込)','Prices include tax (税込)'],['t10',10,'บวกภาษี 10% (ทานที่ร้าน)','Add 10% tax (eat-in)'],['t8',8,'บวกภาษี 8% (ซื้อกลับ)','Add 8% tax (takeaway)']];
+function billCalc(b){const per={},sub=b.items.reduce((a,i)=>a+(+i.p||0)*(+i.q||1),0);const tax=(TAXM.find(t=>t[0]==b.tax)||TAXM[0])[1],svc=+b.svc||0;const mult=(1+svc/100)*(1+tax/100);
+ b.items.forEach(i=>{const amt=(+i.p||0)*(+i.q||1);let who=(i.who||[]).filter(id=>pOf(id));if(!who.length)who=SP.people.map(p=>p.id);if(!who.length)return;who.forEach(id=>per[id]=(per[id]||0)+amt*mult/who.length)});
+ const svcA=sub*svc/100,taxA=(sub+svcA)*tax/100;return{sub,svcA,taxA,total:sub+svcA+taxA,per}}
+function settleAll(){const bal={};SP.people.forEach(p=>bal[p.id]=0);
+ SP.bills.forEach(b=>{const c=billCalc(b);if(b.payer&&bal[b.payer]!=null)bal[b.payer]+=c.total;for(const id in c.per)if(bal[id]!=null)bal[id]-=c.per[id]});
+ const cr=[],db=[];for(const id in bal){const v=Math.round(bal[id]);if(v>0)cr.push([id,v]);else if(v<0)db.push([id,-v])}
+ cr.sort((a,b)=>b[1]-a[1]);db.sort((a,b)=>b[1]-a[1]);const out=[];let i=0,j=0;
+ while(i<db.length&&j<cr.length){const m=Math.min(db[i][1],cr[j][1]);if(m>0)out.push([db[i][0],cr[j][0],m]);db[i][1]-=m;cr[j][1]-=m;if(db[i][1]<=0)i++;if(cr[j][1]<=0)j++}
+ return{bal,out}}
+function renderSplit(){if(!$('#sp-h'))return;
+ $('#sp-h').textContent=tt('หารบิลกับเพื่อน','Split bills with friends');$('#sp-new').textContent=tt('+ เพิ่มบิลร้าน','+ Add a bill');
+ $('#sp-n').textContent=tt('เพิ่มชื่อเพื่อนก่อน แล้วบันทึกบิลแต่ละร้าน ถ่ายใบเสร็จให้อ่านรายการอาหารได้ เลือกว่าแต่ละจานใครหารบ้าง ใครจ่ายไปก่อน เว็บสรุปให้ว่าใครต้องโอนให้ใคร','Add your friends, then log each restaurant bill. Snap the receipt to read the dishes, choose who shares each one and who paid — we work out who owes whom.');
+ $('#sp-ph').textContent=tt('ใครไปด้วยบ้าง','Who’s in the group');$('#sp-pn').placeholder=tt('ชื่อเพื่อน','Friend’s name');$('#sp-padd').textContent=tt('เพิ่ม','Add');
+ $('#sp-pp').innerHTML=SP.people.length?SP.people.map(p=>`<span class="pc" style="background:${pCol(p.id)}">${esc(p.n)}<button data-rm="${p.id}" aria-label="remove">✕</button></span>`).join(''):`<span class="mute">${tt('ยังไม่มีชื่อ เริ่มจากใส่ชื่อตัวเองก่อน','No one yet — start with your own name')}</span>`;
+ $('#sp-sh').textContent=tt('ใครต้องโอนให้ใคร','Who pays whom');
+ const st=settleAll();$('#sp-st').innerHTML=st.out.length?st.out.map(t=>`<div><span><b style="color:${pCol(t[0])}">${esc(pOf(t[0]).n)}</b> → <b style="color:${pCol(t[1])}">${esc(pOf(t[1]).n)}</b></span><span><b>${fmtY(t[2])}</b><br><span class="mute">≈ ${fmtB(thb(t[2]))}</span></span></div>`).join(''):`<span class="mute">${SP.bills.length?tt('ทุกคนจ่ายครบแล้ว ไม่ต้องโอน','All settled — nobody owes anything'):tt('ยังไม่มีบิล','No bills yet')}</span>`;
+ $('#sp-copy').textContent=tt('คัดลอกสรุปส่งเข้ากลุ่ม LINE','Copy summary for the group chat');
+ $('#sp-bh').textContent=tt('บิลทั้งหมด','All bills')+` (${SP.bills.length})`;
+ $('#sp-bl').innerHTML=SP.bills.map(b=>{const c=billCalc(b),pay=pOf(b.payer);return `<div class="card bc" data-id="${esc(b.id)}">${b.thumb?`<button class="th" data-zoom><img src="${b.thumb}" alt=""></button>`:'<div class="noimg">🍜</div>'}<div>
+  <h3 style="margin:0">${esc(b.name||'—')}</h3><span class="mute">${esc(b.date||'')} · ${b.items.length} ${tt('รายการ','items')}</span>
+  <div><b style="font-size:20px">${fmtY(c.total)}</b> <span class="mute">≈ ${fmtB(thb(c.total))}</span></div>
+  <div class="mute">${tt('จ่ายก่อนโดย ','Paid by ')}<b style="color:${pay?pCol(pay.id):'inherit'}">${esc(pay?pay.n:tt('ยังไม่ระบุ','not set'))}</b></div>
+  <div class="shares">${Object.entries(c.per).map(([id,v])=>`<span>${esc((pOf(id)||{}).n||'?')} ${fmtY(v)}</span>`).join('')}</div>
+  <button class="btn" data-edit>${tt('แก้ไข','Edit')}</button></div></div>`}).join('');
+ $('#sp-reset').textContent=spReset?tt('กดอีกครั้งเพื่อลบทั้งหมด','Tap again to clear all'):tt('ล้างข้อมูลทริปนี้ทั้งหมด','Clear this trip');
+}
+function addPerson(){const n=$('#sp-pn').value.trim();if(!n)return;SP.people.push({id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,4),n:n.slice(0,20)});saveSP();$('#sp-pn').value='';renderSplit();$('#sp-pn').focus()}
+$('#sp-padd').onclick=addPerson;$('#sp-pn').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();addPerson()}};
+$('#sp-pp').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){SP.people=SP.people.filter(p=>p.id!=b.dataset.rm);saveSP();renderSplit()}};
+$('#sp-copy').onclick=async()=>{const st=settleAll();const lines=['🧾 Okaeshi · '+tt('สรุปหารบิล','Bill split')];
+ SP.bills.forEach(b=>{const c=billCalc(b);lines.push(`• ${b.name} ${fmtY(c.total)} (${tt('จ่ายโดย','paid by')} ${(pOf(b.payer)||{n:'-'}).n})`)});lines.push('');
+ st.out.forEach(t=>lines.push(`${pOf(t[0]).n} → ${pOf(t[1]).n}: ${fmtY(t[2])} ≈ ${fmtB(thb(t[2]))}`));if(!st.out.length)lines.push(tt('ไม่มีใครต้องโอน','Nobody owes anything'));
+ lines.push('','boat997788.github.io/okaeshi');
+ try{await navigator.clipboard.writeText(lines.join('\n'));$('#sp-cm').textContent=tt('คัดลอกแล้ว','Copied')}catch(e){$('#sp-cm').textContent=lines.join(' | ')}};
+$('#sp-reset').onclick=()=>{if(!spReset){spReset=true;renderSplit();return}spReset=false;SP.bills.forEach(b=>idb.del('bill-'+b.id));SP={people:SP.people,bills:[]};saveSP();renderSplit()};
+$('#sp-bl').onclick=async e=>{const c=e.target.closest('.bc');if(!c)return;const b=SP.bills.find(x=>x.id==c.dataset.id);if(!b)return;
+ if(e.target.closest('[data-zoom]')){lightbox((await idb.get('bill-'+b.id))||b.thumb);return}if(e.target.closest('[data-edit]'))openBill(b)};
+$('#sp-new').onclick=()=>openBill(null);
+/* bill editor */
+function itemHTML(it){const who=it.who||SP.people.map(p=>p.id);return `<div class="it" data-iid="${esc(it.id)}"><div class="r1"><input class="in" value="${esc(it.n||'')}" placeholder="${tt('ชื่ออาหาร','Dish')}" maxlength="60"><input class="ip" type="number" inputmode="numeric" value="${it.p||''}" placeholder="¥"><input class="iq" type="number" inputmode="numeric" min="1" value="${it.q||1}" aria-label="qty"><button type="button" class="x" aria-label="remove">✕</button></div>
+ <div class="who">${SP.people.map(p=>`<button type="button" data-p="${p.id}" aria-pressed="${who.includes(p.id)}" style="${who.includes(p.id)?'background:'+pCol(p.id):''}">${esc(p.n)}</button>`).join('')}</div></div>`}
+function readItems(){return [...$$('#b-items .it')].map(x=>({id:x.dataset.iid,n:x.querySelector('.in').value.trim(),p:+x.querySelector('.ip').value||0,q:Math.max(1,+x.querySelector('.iq').value||1),who:[...x.querySelectorAll('.who [aria-pressed=true]')].map(b=>b.dataset.p)})).filter(i=>i.n||i.p)}
+const nid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function bSum(){if(!bed)return;const b={items:readItems(),tax:$('#b-tax').value,svc:+$('#b-svc').value||0};const c=billCalc(b);
+ $('#b-sum').innerHTML=`<span>${tt('รวมรายการ','Items')}</span><span>${fmtY(c.sub)}</span>${c.svcA?`<span>Service ${b.svc}%</span><span>${fmtY(c.svcA)}</span>`:''}${c.taxA?`<span>${tt('ภาษี','Tax')}</span><span>${fmtY(c.taxA)}</span>`:''}<b>${tt('ยอดรวม','Total')}</b><b>${fmtY(c.total)} <span class="mute" style="font-weight:400">≈ ${fmtB(thb(c.total))}</span></b>${bed.ocrTotal?`<span class="mute">${tt('ยอดรวมบนใบเสร็จ','Receipt total')}</span><span class="mute">${fmtY(bed.ocrTotal)}${Math.abs(bed.ocrTotal-c.total)>2?' ⚠':' ✓'}</span>`:''}`+
+  Object.entries(c.per).map(([id,v])=>`<span style="color:${pCol(id)};font-weight:600">${esc((pOf(id)||{}).n||'?')}</span><span>${fmtY(v)} · ${fmtB(thb(v))}</span>`).join('')}
+function openBill(b){if(!SP.people.length){$('#sp-pn').focus();$('#sp-pn').placeholder=tt('ใส่ชื่อเพื่อนก่อนนะ','Add people first');return}
+ bed={id:b?b.id:'b'+Date.now().toString(36),isNew:!b,thumb:b?b.thumb:'',full:null,ocrTotal:b?b.ocrTotal||0:0};bDel=false;
+ $('#b-t').textContent=b?tt('แก้ไขบิล','Edit bill'):tt('บิลใหม่','New bill');$('#b-nl').textContent=tt('ชื่อร้าน','Restaurant');$('#b-dl').textContent=tt('วันที่','Date');$('#b-payl').textContent=tt('ใครจ่ายไปก่อน','Who paid');
+ $('#b-caml').textContent=tt('ถ่ายใบเสร็จ','Snap receipt');$('#b-pickl').textContent=tt('เลือกรูป','Choose photo');$('#b-il').textContent=tt('รายการอาหาร · แตะชื่อเพื่อเลือกว่าใครหารจานนี้','Dishes · tap names to choose who shares each');
+ $('#b-add').textContent=tt('+ เพิ่มรายการที่ขาด','+ Add missing item');$('#b-taxl').textContent=tt('ภาษี','Tax');$('#b-svcl').textContent='Service charge %';$('#b-save').textContent=tt('บันทึกบิล','Save bill');$('#b-del').textContent=tt('ลบบิลนี้','Delete bill');$('#b-del').hidden=!b;
+ $('#b-n').value=b?b.name:'';$('#b-d').value=b?b.date:today();$('#b-pay').innerHTML=SP.people.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('');if(b&&b.payer)$('#b-pay').value=b.payer;
+ $('#b-tax').innerHTML=TAXM.map(t=>`<option value="${t[0]}">${esc(tt(t[2],t[3]))}</option>`).join('');$('#b-tax').value=b?b.tax:'inc';$('#b-svc').value=b?b.svc||0:0;
+ $('#b-items').innerHTML=(b&&b.items.length?b.items:[{id:nid(),n:'',p:'',q:1}]).map(itemHTML).join('');
+ $('#b-th').hidden=!bed.thumb;$('#b-img').src=bed.thumb||'';$('#b-st').textContent='';bSum();$('#bov').classList.add('on');document.body.style.overflow='hidden'}
+function closeBill(){$('#bov').classList.remove('on');document.body.style.overflow='';bed=null}
+$('#b-x').onclick=closeBill;$('#bov').onclick=e=>{if(e.target.id=='bov')closeBill()};
+$('#b-add').onclick=()=>{$('#b-items').insertAdjacentHTML('beforeend',itemHTML({id:nid(),n:'',p:'',q:1}));bSum();const l=$('#b-items').lastElementChild;l&&l.querySelector('.in').focus()};
+$('#b-items').onclick=e=>{const x=e.target.closest('.x');if(x){x.closest('.it').remove();bSum();return}const w=e.target.closest('.who button');if(w){const on=w.getAttribute('aria-pressed')!='true';w.setAttribute('aria-pressed',on);w.style.background=on?pCol(w.dataset.p):'';bSum()}};
+$('#b-items').oninput=bSum;$('#b-tax').onchange=bSum;$('#b-svc').oninput=bSum;
+$('#b-th').onclick=async()=>{if(bed)lightbox(bed.full||(await idb.get('bill-'+bed.id))||bed.thumb)};
+const SKIP=/合計|小計|総計|計|税|消費|お釣|釣|預|現金|クレジット|カード|支払|対象|点数|内訳|値引|割引|ポイント|領収|tel|total|subtotal|change|cash|visa|master|tax|ｻｰﾋﾞｽ料|サービス料/i;
+function parseItems(text){const items=[];let total=0;
+ text.split(/\n/).forEach(raw=>{const l=raw.normalize('NFKC').replace(/\s+/g,' ').trim();if(!l)return;const m=l.match(/^(.*?)[\s¥\\]*([0-9]{1,3}(?:[,.][0-9]{3})+|[0-9]{2,6})\s*(?:円|-)?\s*\*?$/);if(!m)return;
+  const name=m[1].replace(/[¥\\@*#:：]+$/,'').replace(/\s*[xX×]\s*\d+$/,'').trim(),price=+m[2].replace(/[,.]/g,'');
+  if(/合計|総計|total/i.test(l)&&!/小計|sub/i.test(l)){total=Math.max(total,price);return}
+  if(!name||SKIP.test(l)||price<10||price>300000||/^[\d\s\-\/:]+$/.test(name))return;
+  const q=(l.match(/[xX×]\s*(\d{1,2})/)||[])[1];items.push({id:nid(),n:name.slice(0,60),p:q?Math.round(price/ +q):price,q:q?+q:1})});
+ return{items,total}}
+async function billPhoto(f){if(!f||!bed)return;const st=$('#b-st');st.textContent=tt('กำลังอ่านใบเสร็จ… ครั้งแรกอาจใช้เวลา 10–30 วินาที','Reading the receipt… the first time can take 10–30 s');
+ try{const img=await loadImg(f);bed.full=draw(img,1400).toDataURL('image/jpeg',.78);bed.thumb=draw(img,300).toDataURL('image/jpeg',.6);$('#b-img').src=bed.thumb;$('#b-th').hidden=false;const myId=bed.id;
+  if(!$('#b-n').value){}
+  if(!window.Tesseract)await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  const r=await Tesseract.recognize(draw(img,1600),'jpn+eng');if(!bed||bed.id!=myId)return;const txt=(r&&r.data&&r.data.text)||'';
+  const hit=chainsIn(txt.split('\n').slice(0,6).join(' '));if(hit.length&&!$('#b-n').value)$('#b-n').value=chName(hit[0]);
+  const p=parseItems(txt);if(p.total)bed.ocrTotal=p.total;
+  if(p.items.length){const cur=readItems();$('#b-items').innerHTML=cur.concat(p.items).map(itemHTML).join('');st.textContent=tt(`อ่านได้ ${p.items.length} รายการ ตรวจชื่อกับราคาอีกครั้ง แก้หรือเพิ่มรายการที่ขาดได้`,`Read ${p.items.length} items — check names and prices, fix or add any missing`)}
+  else st.textContent=tt('อ่านรายการไม่ออก ใส่รายการเองได้เลย รูปใบเสร็จบันทึกไว้แล้ว','Couldn’t read the items — add them by hand; the photo is saved');
+  bSum()}catch(e){st.textContent=tt('อ่านใบเสร็จไม่ได้ ใส่รายการเองได้เลย','Couldn’t read the receipt — add items by hand')}}
+$('#b-cam').onchange=e=>{const f=e.target.files[0];e.target.value='';billPhoto(f)};$('#b-pick').onchange=e=>{const f=e.target.files[0];e.target.value='';billPhoto(f)};
+$('#bed').onsubmit=async e=>{e.preventDefault();if(!bed)return;const rec={id:bed.id,name:$('#b-n').value.trim(),date:$('#b-d').value||today(),payer:$('#b-pay').value,tax:$('#b-tax').value,svc:+$('#b-svc').value||0,items:readItems(),thumb:bed.thumb,ocrTotal:bed.ocrTotal};
+ const i=SP.bills.findIndex(x=>x.id==rec.id);if(i>=0)SP.bills[i]=rec;else SP.bills.unshift(rec);if(bed.full)await idb.set('bill-'+rec.id,bed.full);
+ if(!saveSP()){rec.thumb='';saveSP()}closeBill();renderSplit()};
+$('#b-del').onclick=()=>{if(!bed)return;if(!bDel){bDel=true;$('#b-del').textContent=tt('กดอีกครั้งเพื่อยืนยัน','Tap again to confirm');return}SP.bills=SP.bills.filter(x=>x.id!=bed.id);idb.del('bill-'+bed.id);saveSP();closeBill();renderSplit()};
+
 $('#lang').onclick=()=>{L=L=='th'?'en':'th';ls.set('tr_lang',L);lang()};
 addEventListener('hashchange',route);
-addEventListener('keydown',e=>{if(e.key=='Escape'){$('#lb').classList.remove('on');if(ed)closeEd()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'){$('#lb').classList.remove('on');if(ed)closeEd();if(bed)closeBill()}});
 lang();
 (async()=>{try{if(!window.claude||!claude.use)return;const x=await claude.use('db');if(!x)return;db=x;dbNote();
  db.collection('stores').onSnapshot(q=>{S=q.docs.map(s=>s.data()).sort((a,b)=>(b.at||0)-(a.at||0));renderS()},()=>{});
